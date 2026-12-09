@@ -14,7 +14,7 @@ interface ManagerHeaderProps {
 }
 
 export function ManagerHeader({
-  title,
+  title = "",
   rightContent,
   onToggleSidebar,
   onOpenSettings,
@@ -96,11 +96,11 @@ export function ManagerHeader({
             <PanelLeft className="h-4 w-4 stroke-[1.85]" />
           </button>
         )}
-        {title && (
+        {title ? (
           <span className="text-[13.5px] sm:text-[14px] font-medium truncate text-zinc-900 dark:text-zinc-100">
             {title}
           </span>
-        )}
+        ) : null}
       </div>
 
       {/* Right Content: Action controls + Theme Toggle + User Profile in Right Corner */}
@@ -165,21 +165,6 @@ export function ManagerHeader({
 
               <div className="h-px bg-zinc-200/80 dark:bg-white/[0.08] my-1.5" />
 
-              {onOpenSettings && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsProfileOpen(false);
-                    onOpenSettings();
-                  }}
-                  className="w-full flex items-center gap-2 px-2.5 py-2 text-[13px] font-medium text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/[0.08] rounded-xl transition-colors cursor-pointer"
-                >
-                  <Settings className="h-4 w-4 shrink-0 text-zinc-500 dark:text-zinc-400" />
-                  <span>Account Settings</span>
-                </button>
-              )}
-
-              <div className="h-px bg-zinc-200/80 dark:bg-white/[0.08] my-1.5" />
 
               <button
                 type="button"

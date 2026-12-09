@@ -265,17 +265,30 @@ export function useExpenseForm() {
         .then((extracted) => {
           setDraft((prev) => {
             const updated = { ...prev };
-            if (extracted.merchant && !prev.merchant.trim()) {
-              updated.merchant = extracted.merchant;
-            }
-            if (extracted.amount && !prev.amount) {
-              updated.amount = extracted.amount;
-            }
-            if (extracted.date && !prev.date) {
-              updated.date = extracted.date;
-            }
-            if (extracted.category && !prev.category) {
-              updated.category = extracted.category;
+            if (extracted.merchant) updated.merchant = extracted.merchant;
+            if (extracted.amount) updated.amount = extracted.amount;
+            if (extracted.date) updated.date = extracted.date;
+            if (extracted.category) {
+              const CATEGORY_MAP: Record<string, string> = {
+                MEALS: "Food",
+                FOOD: "Food",
+                DINING: "Food",
+                TRAVEL: "Travel",
+                HOTEL: "Accommodation",
+                ACCOMMODATION: "Accommodation",
+                STAY: "Accommodation",
+                OFFICE: "Office",
+                SUPPLIES: "Office",
+                SOFTWARE: "Software",
+                SAAS: "Software",
+                HARDWARE: "Office",
+                OTHER: "Other",
+              };
+              const target = CATEGORY_MAP[extracted.category.toUpperCase()] || extracted.category;
+              const matched = options.categories.find(
+                (c) => c.toLowerCase() === target.toLowerCase() || target.toLowerCase().includes(c.toLowerCase())
+              );
+              updated.category = matched || target || options.categories[0] || "Other";
             }
             return updated;
           });

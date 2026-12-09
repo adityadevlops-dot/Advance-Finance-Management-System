@@ -253,6 +253,7 @@ function ApprovalsPageInner() {
         isDark ? "bg-[#09090B]" : "bg-[#FAFAFA]"
       }`}>
         <ManagerHeader
+          title=""
           onToggleSidebar={() => setMobileDrawerOpen(true)}
           onOpenSettings={() => setShowSettings(true)}
           rightContent={

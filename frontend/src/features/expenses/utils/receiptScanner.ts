@@ -70,7 +70,7 @@ function getLines(text: string): string[] {
 /**
  * Extract date in ISO format YYYY-MM-DD
  */
-function extractDate(text: string, filename?: string): string {
+export function extractDate(text: string, filename?: string): string {
   const months: Record<string, string> = {
     jan: "01", feb: "02", mar: "03", apr: "04", may: "05", jun: "06",
     jul: "07", aug: "08", sep: "09", oct: "10", nov: "11", dec: "12",
@@ -137,7 +137,7 @@ function extractDate(text: string, filename?: string): string {
 /**
  * Extract total charge amount
  */
-function extractAmount(text: string): string | undefined {
+export function extractAmount(text: string): string | undefined {
   const cleaned = text.replace(/[\u25a0\u20b9]/g, " ");
 
   // Priority 1: TOTAL CHARGED, GRAND TOTAL, NET TOTAL
@@ -179,7 +179,7 @@ function extractAmount(text: string): string | undefined {
 /**
  * Extract Merchant Name
  */
-function extractMerchant(text: string, filename?: string): { merchant: string; category?: string } | undefined {
+export function extractMerchant(text: string, filename?: string): { merchant: string; category?: string } | undefined {
   const lower = text.toLowerCase();
 
   // 1. Match known brands
@@ -224,7 +224,7 @@ function extractMerchant(text: string, filename?: string): { merchant: string; c
 /**
  * Extract Expense Category
  */
-function extractCategory(text: string, merchantCat?: string): string {
+export function extractCategory(text: string, merchantCat?: string): string {
   if (merchantCat) return merchantCat;
 
   const lower = text.toLowerCase();
@@ -254,7 +254,7 @@ function extractCategory(text: string, merchantCat?: string): string {
 /**
  * Extract Payment Method
  */
-function extractPaymentMethod(text: string): string {
+export function extractPaymentMethod(text: string): string {
   const lower = text.toLowerCase();
   if (/(corporate\s*card|company\s*card|corporate|mastercard|visa|card\s*ending)/i.test(lower)) {
     return "Corporate Card";
